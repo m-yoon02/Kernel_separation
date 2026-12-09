@@ -1,6 +1,7 @@
 # mpu-kernel: a tiny separation kernel for Cortex-M4
 
 A minimal partitioning kernel for the Arm Cortex-M4 (nRF52840), written from the reset vector up, with no vendor SDK or RTOS. Two independent "firmware" partitions share one core. Each one runs unprivileged, on its own stack, inside its own MPU region. When one misbehaves, the kernel stops it, scrubs its memory and restarts it, and the other partition never notices.
+<img width="608" height="539" alt="image" src="https://github.com/user-attachments/assets/3d9031b2-e148-489b-b82e-bcb9b0c73701" />
 
 About 4 KB of flash in total.
 
