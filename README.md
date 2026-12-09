@@ -110,14 +110,3 @@ To do the same without hardware, run `make BOARD=qemu debug-qemu` and `target re
 
 New tasks get a fake frame built by `frame_init` that looks exactly as if they had been interrupted at their first instruction.
 
-## Known limitations and next steps
-
-These are honest gaps, and good to bring up yourself in an interview:
-
-- **UART output is blocking, inside handlers, with interrupts masked.** This adds latency and jitter (ticks can be lost while printing). Fix: a per-partition ring buffer drained by a low-priority context.
-- **Round robin with no priorities or time partitioning.** Real separation kernels often use a fixed, cyclic time-partition schedule (ARINC 653-style) for guaranteed timing. That would be a natural next step.
-- **Stack and variables share one region.** A partition can overflow its stack into its own variables before it faults. Fix: a separate stack region, with the variables placed above the stack, so overflow faults immediately.
-- **No inter-partition communication yet.** The next feature would be a kernel-copied message queue (`sys_send` / `sys_recv`) with a static channel table.
-- **FPU off.** Supporting it means lazy stacking plus saving S16-S31 depending on EXC_RETURN bit 4.
-- **No tests or CI.** QEMU makes this easy: run headless, grep the UART log for expected lines, and run it in GitHub Actions.
-- On ARMv8-M (Cortex-M33) the MPU uses base/limit registers instead of power-of-two regions, which removes the alignment constraint.
